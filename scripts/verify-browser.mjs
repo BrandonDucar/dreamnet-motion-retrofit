@@ -1,0 +1,120 @@
+import assert from 'node:assert/strict';
+import { mkdir } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { chromium, devices, webkit } from 'playwright';
+import { createPreview } from './serve.mjs';
+
+const [target] = process.argv.slice(2);
+const server = target ? null : createPreview();
+if (server) await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+const base = target || `http://127.0.0.1:${server.address().port}/`;
+const output = new URL('../artifacts/', import.meta.url);
+await mkdir(output, { recursive: true });
+const crops = {
+  left: [40, 25, 240, 180], light: [547, 165, 185, 58],
+  water: [470, 466, 190, 69], workshop: [659, 303, 206, 37],
+  desks: [667, 342, 202, 4], sky: [786, 70, 100, 72]
+};
+const files = [];
+
+async function inspect(page, regions = crops) {
+  return page.evaluate(async regs => {
+    const scene = document.querySelector('#scene');
+    const ctx = scene.getContext('2d');
+    const fx = scene.width / 960, fy = scene.height / 540;
+    return Object.fromEntries(await Promise.all(Object.entries(regs).map(async ([name, [x, y, w, h]]) => {
+      const pixels = ctx.getImageData(Math.round(x * fx), Math.round(y * fy),
+        Math.max(1, Math.round(w * fx)), Math.max(1, Math.round(h * fy))).data;
+      const bytes = new Uint8Array(await crypto.subtle.digest('SHA-256', pixels));
+      return [name, Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('')];
+    })));
+  }, regions);
+}
+
+async function change(page, original, regions) {
+  let latest;
+  for (let i = 0; i < 14; i++) {
+    await page.waitForTimeout(125);
+    latest = await inspect(page);
+    if (regions.every(key => original[key] !== latest[key])) return latest;
+  }
+  assert.fail(`No animation in ${regions.filter(key => latest[key] === original[key]).join(', ')}`);
+}
+
+async function verify(browser, label, options) {
+  const page = await browser.newPage(options);
+  page.setDefaultTimeout(8000);
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('response', response => {
+    if (response.status() >= 400) errors.push(`${response.status()} ${response.url()}`);
+  });
+  await page.goto(base);
+  await page.locator('canvas').waitFor();
+  await page.waitForFunction(() => {
+    const c = document.querySelector('canvas');
+    return c.getContext('2d').getImageData(20, 20, 1, 1).data[1] > 20;
+  });
+  const before = await inspect(page);
+  const after = await change(page, before, ['light', 'water', 'workshop']);
+  for (const key of ['left', 'desks', 'sky']) assert.equal(before[key], after[key], `${label} ${key} drifted`);
+
+  await page.getByRole('button', { name: 'Pause motion' }).click();
+  const paused = await inspect(page);
+  await page.waitForTimeout(275);
+  assert.deepEqual(await inspect(page), paused);
+  await page.locator('#split').focus();
+  await page.keyboard.press('End');
+  assert.equal(await page.locator('#split-value').textContent(), '100% still');
+  const still = await inspect(page);
+  await page.keyboard.press('Home');
+  await page.getByRole('button', { name: 'Play motion' }).click();
+  await page.getByRole('checkbox', { name: 'Water reflections' }).uncheck();
+  await page.getByRole('checkbox', { name: 'Workshop activity' }).uncheck();
+  const isolated = await inspect(page);
+  const isolatedAfter = await change(page, isolated, ['light']);
+  for (const key of ['water', 'workshop', 'desks', 'sky']) {
+    assert.equal(isolated[key], still[key], `${label} disabled ${key} differs from still`);
+    assert.equal(isolatedAfter[key], still[key], `${label} isolated ${key} drifted`);
+  }
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.waitForFunction(() => document.querySelector('#play').disabled);
+  await page.waitForTimeout(125);
+  assert.deepEqual(await inspect(page), still);
+  await page.waitForTimeout(200);
+  assert.deepEqual(await inspect(page), still);
+  assert.equal(await page.getByRole('button', { name: 'Pause motion' }).isDisabled(), true);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth === window.innerWidth), true);
+  assert.deepEqual(errors, []);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.waitForFunction(() => !document.querySelector('#play').disabled);
+  await page.getByRole('checkbox', { name: 'Water reflections' }).check();
+  await page.getByRole('checkbox', { name: 'Workshop activity' }).check();
+  await page.locator('#split').evaluate(el => {
+    el.value = 45; el.dispatchEvent(new Event('input'));
+  });
+  const filename = new URL(`./${label}.png`, output);
+  await page.locator('h1').scrollIntoViewIfNeeded();
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForTimeout(100);
+  await page.screenshot({ path: fileURLToPath(filename), fullPage: true });
+  files.push(label);
+  console.log(`Passed ${label}`);
+  await page.close();
+}
+
+try {
+  const desktop = await chromium.launch({ timeout: 15000 });
+  try {
+    await verify(desktop, 'desktop', { viewport: { width: 1440, height: 900 } });
+    await verify(desktop, 'narrow-mobile', { ...devices['Pixel 7'], viewport: { width: 320, height: 690 } });
+  } finally { await desktop.close(); }
+  if (process.env.MOTION_WEBKIT === '1') {
+    const mobile = await webkit.launch({ timeout: 15000 });
+    try { await verify(mobile, 'mobile-webkit', { ...devices['iPhone 13'] }); }
+    finally { await mobile.close(); }
+  }
+  console.log(`Browser proof passed (${files.join(', ')}): moving layers, stable pixels, pause, slider, reduced motion, no overflow/errors.`);
+} finally {
+  server?.close();
+}

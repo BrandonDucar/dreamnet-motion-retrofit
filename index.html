@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A standalone DreamNet demo for adding selective motion to existing web artwork, with a before-and-after comparison and reduced-motion support.">
+  <meta name="theme-color" content="#12211e">
+  <title>DreamNet Motion Retrofit</title>
+  <link rel="icon" type="image/svg+xml" href="./mark.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./demo.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="./"><img src="./mark.svg" width="30" height="30" alt=""> DreamNet<span> / Studio</span></a>
+    <a href="https://github.com/BrandonDucar/dreamnet-motion-retrofit" class="source">Source code <span aria-hidden="true">&#8599;</span></a>
+  </header>
+  <main>
+    <div class="title-row">
+      <div><p class="eyebrow">Coastal Observatory / 01</p><h1>Motion Retrofit<span>.</span></h1></div>
+      <a class="flagship" href="https://dreamnet.ink/">Visit the flagship <span aria-hidden="true">&#8599;</span></a>
+    </div>
+    <section class="workbench" aria-label="Motion comparison workbench">
+      <div class="viewport">
+        <div class="picture">
+          <canvas id="scene" width="960" height="540" role="img" aria-label="Illustrated coastal observatory at dusk with a lighthouse, glass workshop and water."></canvas>
+          <span class="scene-label still">Still</span>
+          <span class="scene-label live" id="live-label">Motion</span>
+          <div class="seam" id="divider" aria-hidden="true"><span>&#8596;</span></div>
+        </div>
+        <div class="compare">
+          <label for="split">Compare</label>
+          <input type="range" id="split" min="0" max="100" value="45">
+          <output for="split" id="split-value">45% still</output>
+        </div>
+      </div>
+      <aside class="controls" aria-label="Scene controls">
+        <div class="control-head">
+          <h2>Motion layers</h2>
+          <button id="play" type="button" title="Pause motion" aria-label="Pause motion"><span aria-hidden="true" id="play-icon">&#10074;&#10074;</span></button>
+        </div>
+        <label class="layer"><span class="chip beacon"></span><span>Light sweep</span><input checked type="checkbox" data-layer="light"></label>
+        <label class="layer"><span class="chip sea"></span><span>Water reflections</span><input checked type="checkbox" data-layer="water"></label>
+        <label class="layer"><span class="chip lab"></span><span>Workshop activity</span><input checked type="checkbox" data-layer="workshop"></label>
+        <p id="status" role="status">Playing</p>
+        <noscript>Enable JavaScript to open the interactive scene.</noscript>
+      </aside>
+    </section>
+  </main>
+  <footer><span>DreamNet Motion Retrofit / v0.1.0</span><a href="https://github.com/BrandonDucar/dreamnet-motion-retrofit/blob/main/LICENSE">MIT license <span aria-hidden="true">&#8599;</span></a></footer>
+</body>
+</html>
