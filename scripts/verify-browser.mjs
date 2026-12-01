@@ -85,6 +85,14 @@ async function verify(browser, label, options) {
   assert.deepEqual(await inspect(page), still);
   assert.equal(await page.getByRole('button', { name: 'Pause motion' }).isDisabled(), true);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth === window.innerWidth), true);
+  const inquiry = page.getByRole('link', { name: 'Email about a retrofit' });
+  assert.equal(await inquiry.isVisible(), true);
+  const draft = new URL(await inquiry.getAttribute('href'));
+  assert.equal(draft.protocol, 'mailto:');
+  assert.equal(draft.pathname, 'brandonducar1234@gmail.com');
+  assert.equal(draft.searchParams.get('subject'), 'Motion Retrofit inquiry');
+  assert.match(draft.searchParams.get('body'), /^Public page URL: *\r\nWhat visitors should understand or do: *$/);
+  assert.equal(await page.locator('form').count(), 0);
   assert.deepEqual(errors, []);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.waitForFunction(() => !document.querySelector('#play').disabled);
@@ -114,7 +122,7 @@ try {
     try { await verify(mobile, 'mobile-webkit', { ...devices['iPhone 13'] }); }
     finally { await mobile.close(); }
   }
-  console.log(`Browser proof passed (${files.join(', ')}): moving layers, stable pixels, pause, slider, reduced motion, no overflow/errors.`);
+  console.log(`Browser proof passed (${files.join(', ')}): moving layers, stable pixels, pause, slider, reduced motion, inquiry draft, no overflow/errors.`);
 } finally {
   server?.close();
 }

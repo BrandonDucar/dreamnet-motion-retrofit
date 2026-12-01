@@ -35,7 +35,11 @@ button:hover{background:#375347}button:disabled{opacity:.58;cursor:default}
 .layer input{width:20px;height:20px;margin:0}
 .chip{width:8px;height:8px;border-radius:2px}.beacon{background:#f2ca82}.sea{background:#7dd9c7}.lab{background:#eb9b80}
 #status{margin:10px 0 0;color:var(--muted);font-size:.78rem}
-footer{border-top:1px solid var(--line);margin-top:28px}
+.inquiry{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:28px;padding:18px 0}
+.inquiry p{margin:5px 0 0;color:var(--muted);font-size:.9rem}
+.inquiry-link{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:7px 12px;border:1px solid var(--accent);border-radius:6px;color:var(--accent);font-size:.9rem;font-weight:650}
+.inquiry-link:hover{background:var(--accent);color:var(--ground)}
+footer{border-top:1px solid var(--line)}
 @media(max-width:760px){
   .masthead,main,footer{width:calc(100% - 28px)}
   .masthead,footer{min-height:56px}
@@ -46,5 +50,5 @@ footer{border-top:1px solid var(--line);margin-top:28px}
   .controls{padding:10px 12px}
   .layer{min-height:42px}
   .compare{padding:7px 10px;gap:8px}
-  footer{margin-top:18px}
+  .inquiry{margin-top:18px}
 }

@@ -6,6 +6,8 @@
 
 An open-source reference for adding selective motion to a scene a website already has. The standalone Coastal Observatory demo compares shared artwork pixel-for-pixel, then activates a lighthouse beam, water reflections and workshop activity on the motion side. The composition, desks and UI stay put. Pause the scene, isolate a layer, or scrub between still and motion.
 
+For custom implementation, the demo's **Email about a retrofit** link opens a draft addressed to Ducar Consulting's public GitHub contact. Share a public page URL and the visitor action you want to improve; no credentials, code, or uploads are needed to inquire.
+
 ## Use It
 
 Node 22+ is needed only for the local preview and tests. The demo itself is plain HTML, CSS and JavaScript with no runtime dependencies, accounts, telemetry or third-party API calls.
