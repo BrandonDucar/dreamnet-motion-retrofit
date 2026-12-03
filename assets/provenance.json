@@ -1,0 +1,20 @@
+{
+  "asset": "coastal-observatory-v2",
+  "generator": "OpenAI built-in image generation tool; no CLI/API-key fallback",
+  "intent": "Original fictional coastal observatory hero artwork for DreamNet Motion Retrofit",
+  "source": {
+    "file": "coastal-observatory-v2.png",
+    "width": 1672,
+    "height": 941,
+    "sha256": "a4187fb249f3595813afc9eae098a81023bba7f9e8027a7dd57649083c93647b"
+  },
+  "web": {
+    "file": "coastal-observatory-v2.webp",
+    "bytes": 237934,
+    "sha256": "7a4a8ccbf86b12417e8c2e7e646bd9ea23ebc007b6233c2f708158c49d897037",
+    "encoding": "WebP quality 88; original composition preserved"
+  },
+  "prompt": "Create an original premium website hero artwork, a cinematic coastal observatory at blue hour, in a wide 16:9 landscape composition. This is a real production asset for DreamNet Motion Retrofit, replacing a simplistic flat vector scene. Exquisite architectural visualization meets a meticulously crafted miniature world, sophisticated material detail, atmospheric depth, very high visual quality, crisp enough to inspect at 1920 pixels. A rugged rocky peninsula extends from the right toward the center, a beautifully detailed elegant lighthouse stands near 58 percent of image width with its lantern center at about 38 percent of image height. Beside it on the right is a low modern glass observatory workshop, warm amber interior visible through large windows, elegant dark bronze framing and sculpted roof. No people. Workshop sits between 70 and 93 percent of width, between 53 and 74 percent of height. Calm deep teal ocean occupies the foreground and the left half, gentle narrow reflective ripples, rocky shore plants at the extreme lower corners, distant layered mountains and islands across the horizon, luminous remaining peach dusk low on the horizon and deep ink blue sky above, a few very subtle stars. Realistic copper, weathered stone, glass, layered rock, sea grass and soft sea mist. Restrained rich palette of midnight teal, slate blue, warm amber and pale peach. The lighthouse lantern glows softly, but DO NOT paint a visible projecting beam, no large flare, no streak across sky. Do not paint moving objects or isolated floating lights. Fixed straight architecture, clean stable silhouettes, quiet open water in lower left, no typography, no logos, no UI, no border, no watermark. Carefully composed as an aspirational premium design studio hero rather than a stock travel photo or childish illustration.",
+  "rights": "Original project-generated demo asset, included under the repository MIT license. No stock media or third-party music. Depicts a fictional location, not a photographed customer property.",
+  "runtime": "No generation or provider calls in the browser. Local WebP image with clipped canvas effects."
+}

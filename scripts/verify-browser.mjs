@@ -11,9 +11,9 @@ const base = target || `http://127.0.0.1:${server.address().port}/`;
 const output = new URL('../artifacts/', import.meta.url);
 await mkdir(output, { recursive: true });
 const crops = {
-  left: [40, 25, 240, 180], light: [547, 165, 185, 58],
-  water: [470, 466, 190, 69], workshop: [659, 303, 206, 37],
-  desks: [667, 342, 202, 4], sky: [786, 70, 100, 72]
+  left: [40, 25, 240, 90], light: [610, 130, 240, 72],
+  water: [455, 463, 100, 48], workshop: [710, 327, 100, 32],
+  masonry: [532, 230, 58, 70], roof: [741, 280, 70, 18], sky: [720, 40, 150, 75]
 };
 const files = [];
 
@@ -52,12 +52,12 @@ async function verify(browser, label, options) {
   await page.goto(base);
   await page.locator('canvas').waitFor();
   await page.waitForFunction(() => {
-    const c = document.querySelector('canvas');
-    return c.getContext('2d').getImageData(20, 20, 1, 1).data[1] > 20;
+    return document.querySelector('canvas').dataset.ready === 'true';
   });
+  assert.equal(await page.locator('canvas').getAttribute('data-artwork'), 'cinematic');
   const before = await inspect(page);
   const after = await change(page, before, ['light', 'water', 'workshop']);
-  for (const key of ['left', 'desks', 'sky']) assert.equal(before[key], after[key], `${label} ${key} drifted`);
+  for (const key of ['left', 'masonry', 'roof', 'sky']) assert.equal(before[key], after[key], `${label} ${key} drifted`);
 
   await page.getByRole('button', { name: 'Pause motion' }).click();
   const paused = await inspect(page);
@@ -69,11 +69,11 @@ async function verify(browser, label, options) {
   const still = await inspect(page);
   await page.keyboard.press('Home');
   await page.getByRole('button', { name: 'Play motion' }).click();
-  await page.getByRole('checkbox', { name: 'Water reflections' }).uncheck();
-  await page.getByRole('checkbox', { name: 'Workshop activity' }).uncheck();
+  await page.getByRole('checkbox', { name: 'Tidal shimmer' }).uncheck();
+  await page.getByRole('checkbox', { name: 'Workshop glow' }).uncheck();
   const isolated = await inspect(page);
   const isolatedAfter = await change(page, isolated, ['light']);
-  for (const key of ['water', 'workshop', 'desks', 'sky']) {
+  for (const key of ['water', 'workshop', 'masonry', 'roof', 'sky']) {
     assert.equal(isolated[key], still[key], `${label} disabled ${key} differs from still`);
     assert.equal(isolatedAfter[key], still[key], `${label} isolated ${key} drifted`);
   }
@@ -96,8 +96,8 @@ async function verify(browser, label, options) {
   assert.deepEqual(errors, []);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.waitForFunction(() => !document.querySelector('#play').disabled);
-  await page.getByRole('checkbox', { name: 'Water reflections' }).check();
-  await page.getByRole('checkbox', { name: 'Workshop activity' }).check();
+  await page.getByRole('checkbox', { name: 'Tidal shimmer' }).check();
+  await page.getByRole('checkbox', { name: 'Workshop glow' }).check();
   await page.locator('#split').evaluate(el => {
     el.value = 45; el.dispatchEvent(new Event('input'));
   });

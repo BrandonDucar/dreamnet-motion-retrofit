@@ -1,5 +1,6 @@
 import { createMotionStage } from './motion-stage.js';
 import { drawBase, sceneLayers } from './observatory.js';
+import { createCoastalArtwork } from './observatory-art.js';
 
 const scene = document.querySelector('#scene');
 const slider = document.querySelector('#split');
@@ -12,9 +13,22 @@ const label = document.querySelector('#live-label');
 const still = document.querySelector('.scene-label.still');
 const layers = [...document.querySelectorAll('[data-layer]')];
 const preference = matchMedia('(prefers-reduced-motion: reduce)');
+let artwork = { drawBase, sceneLayers };
+try {
+  const image = new Image();
+  image.src = new URL('./assets/coastal-observatory-v2.webp', import.meta.url).href;
+  await image.decode();
+  artwork = createCoastalArtwork(image);
+  scene.dataset.artwork = 'cinematic';
+} catch {
+  scene.dataset.artwork = 'reference-fallback';
+  document.querySelector('#artwork-note').hidden = false;
+}
 const stage = createMotionStage(scene, {
-  width: 960, height: 540, drawBase, layers: sceneLayers, motionPreference: preference
+  width: 960, height: 540, drawBase: artwork.drawBase,
+  layers: artwork.sceneLayers, motionPreference: preference
 });
+scene.dataset.ready = 'true';
 let playing = true;
 let reduced = preference.matches;
 

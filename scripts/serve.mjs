@@ -9,6 +9,8 @@ const assets = {
   'mark.svg': 'image/svg+xml',
   'demo.js': 'text/javascript; charset=utf-8',
   'observatory.js': 'text/javascript; charset=utf-8',
+  'observatory-art.js': 'text/javascript; charset=utf-8',
+  'assets/coastal-observatory-v2.webp': 'image/webp',
   'motion-stage.js': 'text/javascript; charset=utf-8'
 };
 

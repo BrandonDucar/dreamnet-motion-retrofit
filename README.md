@@ -4,7 +4,7 @@
 
 [Open the interactive demo](https://brandonducar.github.io/dreamnet-motion-retrofit/) · [See it applied on DreamNet.ink](https://dreamnet.ink/)
 
-An open-source reference for adding selective motion to a scene a website already has. The standalone Coastal Observatory demo compares shared artwork pixel-for-pixel, then activates a lighthouse beam, water reflections and workshop activity on the motion side. The composition, desks and UI stay put. Pause the scene, isolate a layer, or scrub between still and motion.
+An open-source reference for adding selective motion to a scene a website already has. The standalone Coastal Observatory demo now uses a detailed cinematic coastal artwork: weathered stone, copper, warm glass and a textured teal sea. Compare the same composition pixel-for-pixel, then activate a soft lighthouse sweep, water refraction and a gentle workshop glow. The buildings, rocks and UI stay put. Pause the scene, isolate a layer, or scrub between still and motion.
 
 For custom implementation, the demo's **Email about a retrofit** link opens a draft addressed to Ducar Consulting's public GitHub contact. Share a public page URL and the visitor action you want to improve; no credentials, code, or uploads are needed to inquire.
 
@@ -57,6 +57,6 @@ Browser checks cover moving regions, stationary landmarks, layer isolation, paus
 
 ## Scope
 
-This is a compositing reference and a runnable demo, not an automatic site scanner, a source upload service or the private DreamNet production site. No flagship source, credentials, customer data or flagship assets are in this repository. The original demo illustration is generated in-browser by `observatory.js`.
+This is a compositing reference and a runnable demo, not an automatic site scanner, a source upload service or the private DreamNet production site. No flagship source, credentials, customer data or flagship assets are in this repository. The cinematic demo artwork was created for this project with OpenAI image generation; its prompt and source hashes are in `assets/provenance.json`. The browser loads a 238 KB WebP derivative, while the original PNG is retained. The original procedural illustration in `observatory.js` remains an explicit fallback if the new image cannot load. `observatory-art.js` clips its effects to the new image's source coordinates.
 
 Code and original demo art are MIT licensed. The license does not grant rights to names or marks, or to third-party assets you add. See [LICENSE](LICENSE).

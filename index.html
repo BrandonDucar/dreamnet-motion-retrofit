@@ -3,57 +3,51 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A standalone DreamNet demo for adding selective motion to existing web artwork, with a before-and-after comparison and reduced-motion support.">
-  <meta name="theme-color" content="#12211e">
-  <title>DreamNet Motion Retrofit</title>
+  <meta name="description" content="Keep your website. Bring one scene to life. Explore DreamNet Motion Retrofit: cinematic artwork, selective motion and an interactive still-to-motion comparison.">
+  <meta name="theme-color" content="#10191e">
+  <title>Motion Retrofit — DreamNet Studio</title>
   <link rel="icon" type="image/svg+xml" href="./mark.svg">
+  <link rel="preload" as="image" href="./assets/coastal-observatory-v2.webp">
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./demo.js"></script>
 </head>
 <body>
   <header class="masthead">
-    <a class="brand" href="./"><img src="./mark.svg" width="30" height="30" alt=""> DreamNet<span> / Studio</span></a>
-    <a href="https://github.com/BrandonDucar/dreamnet-motion-retrofit" class="source">Source code <span aria-hidden="true">&#8599;</span></a>
+    <a class="brand" href="./"><img src="./mark.svg" width="30" height="30" alt=""> DreamNet<span>STUDIO</span></a>
+    <nav aria-label="Studio links"><a href="https://dreamnet.ink/">DreamNet.ink <span aria-hidden="true">↗</span></a><a href="https://github.com/BrandonDucar/dreamnet-motion-retrofit" class="source">Source <span aria-hidden="true">↗</span></a></nav>
   </header>
   <main>
     <div class="title-row">
-      <div><p class="eyebrow">Coastal Observatory / 01</p><h1>Motion Retrofit<span>.</span></h1></div>
-      <a class="flagship" href="https://dreamnet.ink/">Visit the flagship <span aria-hidden="true">&#8599;</span></a>
+      <div><p class="eyebrow"><span class="edition">01</span> A DREAMNET MOTION STUDY</p><h1>Still art.<br><em>Living atmosphere.</em></h1></div>
+      <div class="intro"><p class="product-name">Motion Retrofit</p><p>Keep your website. Bring one scene to life.<br>A little light. A quiet tide. Just enough movement.</p><a href="#workbench" class="explore">Explore the scene <span aria-hidden="true">↓</span></a></div>
     </div>
-    <section class="workbench" aria-label="Motion comparison workbench">
+    <section class="workbench" id="workbench" aria-label="Motion comparison workbench">
+      <div class="scene-heading"><span>THE COASTAL OBSERVATORY</span><span class="scene-meta">Blue hour / Interactive study</span></div>
       <div class="viewport">
         <div class="picture">
-          <canvas id="scene" width="960" height="540" role="img" aria-label="Illustrated coastal observatory at dusk with a lighthouse, glass workshop and water."></canvas>
+          <canvas id="scene" width="960" height="540" role="img" aria-label="Cinematic coastal artwork at dusk: a stone lighthouse, warm glass observatory and teal sea."></canvas>
           <span class="scene-label still">Still</span>
-          <span class="scene-label live" id="live-label">Motion</span>
-          <div class="seam" id="divider" aria-hidden="true"><span>&#8596;</span></div>
+          <span class="scene-label live" id="live-label"><i aria-hidden="true"></i> Motion</span>
+          <div class="seam" id="divider" aria-hidden="true"><span>↔</span></div>
         </div>
         <div class="compare">
-          <label for="split">Compare</label>
-          <input type="range" id="split" min="0" max="100" value="45">
+          <label for="split">Still <span aria-hidden="true">→</span> motion</label>
+          <input type="range" id="split" min="0" max="100" value="45" aria-label="Still image percentage">
           <output for="split" id="split-value">45% still</output>
         </div>
       </div>
       <aside class="controls" aria-label="Scene controls">
-        <div class="control-head">
-          <h2>Motion layers</h2>
-          <button id="play" type="button" title="Pause motion" aria-label="Pause motion"><span aria-hidden="true" id="play-icon">&#10074;&#10074;</span></button>
-        </div>
-        <label class="layer"><span class="chip beacon"></span><span>Light sweep</span><input checked type="checkbox" data-layer="light"></label>
-        <label class="layer"><span class="chip sea"></span><span>Water reflections</span><input checked type="checkbox" data-layer="water"></label>
-        <label class="layer"><span class="chip lab"></span><span>Workshop activity</span><input checked type="checkbox" data-layer="workshop"></label>
-        <p id="status" role="status">Playing</p>
-        <noscript>Enable JavaScript to open the interactive scene.</noscript>
+        <div class="control-head"><div><h2>Set the atmosphere</h2><p id="status" role="status">Loading artwork</p></div><button id="play" type="button" title="Pause motion" aria-label="Pause motion"><span aria-hidden="true" id="play-icon">❚❚</span></button></div>
+        <label class="layer"><span class="chip beacon" aria-hidden="true">✦</span><span><strong>Beacon sweep</strong><small>Light through the evening haze</small></span><input checked type="checkbox" data-layer="light" aria-label="Beacon sweep"></label>
+        <label class="layer"><span class="chip sea" aria-hidden="true">≈</span><span><strong>Tidal shimmer</strong><small>Reflections across the water</small></span><input checked type="checkbox" data-layer="water" aria-label="Tidal shimmer"></label>
+        <label class="layer"><span class="chip lab" aria-hidden="true">◈</span><span><strong>Workshop glow</strong><small>A warm pulse behind the glass</small></span><input checked type="checkbox" data-layer="workshop" aria-label="Workshop glow"></label>
       </aside>
+      <p id="artwork-note" class="artwork-note" hidden>The new artwork could not load. Showing the original reference illustration.</p>
+      <noscript>Enable JavaScript to use the interactive comparison.</noscript>
+      <div class="scene-footnote"><span>One composition. Three independent motion layers.</span><span>Pause anytime · Respects reduced motion</span></div>
     </section>
-    <section class="inquiry" aria-labelledby="inquiry-title">
-      <div>
-        <h2 id="inquiry-title">Custom retrofit</h2>
-        <p>Bring one scene on your existing site to life.</p>
-      </div>
-      <a class="inquiry-link" href="mailto:brandonducar1234@gmail.com?subject=Motion%20Retrofit%20inquiry&amp;body=Public%20page%20URL%3A%20%0D%0AWhat%20visitors%20should%20understand%20or%20do%3A%20">Email about a retrofit <span aria-hidden="true">&#8599;</span></a>
-    </section>
+    <section class="inquiry" aria-labelledby="inquiry-title"><div><p class="eyebrow">YOUR SCENE, NEXT</p><h2 id="inquiry-title">Keep what makes it yours.<br><em>Add what makes it move.</em></h2><p>A focused motion retrofit for artwork on your existing site.</p></div><a class="inquiry-link" href="mailto:brandonducar1234@gmail.com?subject=Motion%20Retrofit%20inquiry&amp;body=Public%20page%20URL%3A%20%0D%0AWhat%20visitors%20should%20understand%20or%20do%3A%20">Email about a retrofit <span aria-hidden="true">↗</span></a></section>
   </main>
-  <footer><span>DreamNet Motion Retrofit / v0.1.0</span><a href="https://github.com/BrandonDucar/dreamnet-motion-retrofit/blob/main/LICENSE">MIT license <span aria-hidden="true">&#8599;</span></a></footer>
+  <footer><span>DreamNet Studio / Motion Retrofit</span><a href="https://github.com/BrandonDucar/dreamnet-motion-retrofit/blob/main/LICENSE">Code &amp; demo artwork / MIT <span aria-hidden="true">↗</span></a></footer>
 </body>
 </html>
