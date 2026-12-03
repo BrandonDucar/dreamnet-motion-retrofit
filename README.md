@@ -6,7 +6,9 @@
 
 An open-source reference for adding selective motion to a scene a website already has. The standalone Coastal Observatory demo now uses a detailed cinematic coastal artwork: weathered stone, copper, warm glass and a textured teal sea. Compare the same composition pixel-for-pixel, then activate a soft lighthouse sweep, water refraction and a gentle workshop glow. The buildings, rocks and UI stay put. Pause the scene, isolate a layer, or scrub between still and motion.
 
-For custom implementation, the demo's **Email about a retrofit** link opens a draft addressed to Ducar Consulting's public GitHub contact. Share a public page URL and the visitor action you want to improve; no credentials, code, or uploads are needed to inquire.
+The demo offers a **Motion Blueprint for $350 USD once**, covering one existing page: three annotated motion opportunities, a desktop/mobile storyboard for the strongest idea, measurable public-page performance observations, an implementation quote and one consolidated revision. Implementation, new 3D artwork, hosting and media licences are separate; the blueprint fee is credited toward one implementation booked from the resulting quote.
+
+**Request a Motion Blueprint** opens an email draft to Ducar Consulting's public GitHub contact. Share a public page URL, the visitor action, page authorization and preferred timing. Fit, availability and the delivery date are confirmed before payment; the target is five business days after payment and complete agreed inputs. This static site does not take payment or automatically book work. No credentials, code, or uploads are needed to inquire.
 
 ## Use It
 
