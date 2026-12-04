@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="See a sample Motion Blueprint with three annotated ideas, desktop and phone storyboards, and the checks that go into an implementation quote.">
+  <meta name="theme-color" content="#10191e">
+  <link rel="icon" type="image/svg+xml" href="./mark.svg">
+  <link rel="stylesheet" href="./blueprint-sample.css">
+  <title>Sample Motion Blueprint · DreamNet Studio</title>
+</head>
+<body>
+  <header class="wrap site-header">
+    <a href="./" class="brand">DreamNet <span>Studio</span></a>
+    <a href="./#blueprint" class="back-link">Back to the $350 Blueprint <span aria-hidden="true">↗</span></a>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <p class="kicker">Sample Motion Blueprint</p>
+        <h1>Coastal Observatory</h1>
+      </div>
+      <p>This example uses DreamNet's own demo to show what motion can add to an existing image while keeping the architecture steady.</p>
+    </div>
+
+    <section aria-labelledby="ideas-title">
+      <h2 id="ideas-title">Three places to add motion</h2>
+      <figure class="annotation">
+        <div class="annotated-scene">
+          <img src="./assets/coastal-observatory-v2.webp" width="1672" height="941" alt="Coastal observatory at dusk. The lighthouse stands above dark teal water, with brightly lit workshop windows to its right.">
+          <span class="marker beacon" aria-hidden="true">1</span>
+          <span class="marker water" aria-hidden="true">2</span>
+          <span class="marker workshop" aria-hidden="true">3</span>
+        </div>
+        <figcaption>DreamNet's original fictional scene. Markers show the areas each effect would touch.</figcaption>
+      </figure>
+      <ol class="opportunities" role="list">
+        <li><span class="number">1</span><strong>Guide the eye with the beacon</strong><p>Let a soft sweep draw attention to the lantern. Keep the tower, skyline and buildings fixed.</p></li>
+        <li><span class="number">2</span><strong>Give the inlet some depth</strong><p>Move a narrow band of reflections across open water. Keep the shoreline and horizon still.</p></li>
+        <li><span class="number">3</span><strong>Warm the workshop</strong><p>Vary the light inside the windows. Leave the window frames and surrounding masonry untouched.</p></li>
+      </ol>
+    </section>
+
+    <section class="storyboard" aria-labelledby="story-title">
+      <div class="section-lead">
+        <h2 id="story-title">Storyboard the beacon first</h2>
+        <p>It gives the scene a clear focal point with a single effect to test.</p>
+      </div>
+      <div class="storyboards">
+        <article>
+          <div class="scenes" aria-hidden="true">
+            <div class="scene desktop-scene"><span class="frame-caption">Still</span></div>
+            <div class="scene desktop-scene sweep"><span class="frame-caption">Beacon sweep</span></div>
+            <div class="scene desktop-scene"><span class="frame-caption">Paused</span></div>
+          </div>
+          <div class="panel-copy">
+            <h3>Desktop</h3>
+            <ol><li>Open on the full, still scene.</li><li>Let a brief sweep pass over the inlet.</li><li>Keep the comparison and pause controls beside the image.</li></ol>
+          </div>
+        </article>
+        <article>
+          <div class="scenes" aria-hidden="true">
+            <div class="scene mobile-scene"><div class="phone"></div><span class="frame-caption">Still</span></div>
+            <div class="scene mobile-scene sweep"><div class="phone"></div><span class="frame-caption">Short sweep</span></div>
+            <div class="scene mobile-scene"><div class="phone"></div><span class="frame-caption">Reduced motion</span></div>
+          </div>
+          <div class="panel-copy">
+            <h3>Phone</h3>
+            <ol><li>Keep the lantern visible in the narrow crop.</li><li>Use a shorter sweep and put the play control below the image.</li><li>Respect reduced-motion preferences from the first render.</li></ol>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="delivery" aria-label="Performance and implementation scope">
+      <article>
+        <h2>Performance and accessibility</h2>
+        <p>The current demo starts from an approximately 238 kB WebP file. That figure covers the image alone. The live demo has a still fallback, a pause control and a reduced-motion mode.</p>
+        <p>Before implementation, check the buyer's mobile baseline. Compare image loading, layout stability and interaction with the effect enabled under the same device settings.</p>
+      </article>
+      <article>
+        <h2>What the implementation quote covers</h2>
+        <p>For this example, quote one existing image, one beacon effect, desktop and phone layouts, a still fallback, and the checks above. Price the water and workshop effects separately if the buyer wants them.</p>
+        <p>The delivered Blueprint includes a price for the agreed implementation scope and one consolidated revision to the plan.</p>
+      </article>
+    </section>
+    <div class="next">
+      <a href="./#blueprint" class="back-link">See price and availability <span aria-hidden="true">↗</span></a>
+    </div>
+  </main>
+</body>
+</html>

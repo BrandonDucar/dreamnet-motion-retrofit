@@ -22,3 +22,9 @@
 }
 @media(max-width:700px){.offer-details .checkout-link{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.layer input:after{transition:none}}
+
+.offer-sample-link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
