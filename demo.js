@@ -1,4 +1,4 @@
-import { createMotionStage } from './motion-stage.js';
+import { createMotionStage } from './motion-stage.js?motion=30fps-v1';
 import { drawBase, sceneLayers } from './observatory.js';
 import { createCoastalArtwork } from './observatory-art.js';
 
