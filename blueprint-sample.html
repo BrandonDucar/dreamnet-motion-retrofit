@@ -6,7 +6,7 @@
   <meta name="description" content="See a sample Motion Blueprint with three annotated ideas, desktop and phone storyboards, and the checks that go into an implementation quote.">
   <meta name="theme-color" content="#10191e">
   <link rel="icon" type="image/svg+xml" href="./mark.svg">
-  <link rel="stylesheet" href="./blueprint-sample.css">
+  <link rel="stylesheet" href="./blueprint-sample.css?art=responsive-v1">
   <title>Sample Motion Blueprint · DreamNet Studio</title>
 </head>
 <body>
@@ -27,7 +27,10 @@
       <h2 id="ideas-title">Three places to add motion</h2>
       <figure class="annotation">
         <div class="annotated-scene">
-          <img src="./assets/coastal-observatory-v2.webp" width="1672" height="941" alt="Coastal observatory at dusk. The lighthouse stands above dark teal water, with brightly lit workshop windows to its right.">
+          <picture>
+            <source media="(max-width: 560px)" srcset="./assets/coastal-observatory-v2-768.webp">
+            <img fetchpriority="high" src="./assets/coastal-observatory-v2.webp" width="1672" height="941" alt="Coastal observatory at dusk. The lighthouse stands above dark teal water, with brightly lit workshop windows to its right.">
+          </picture>
           <span class="marker beacon" aria-hidden="true">1</span>
           <span class="marker water" aria-hidden="true">2</span>
           <span class="marker workshop" aria-hidden="true">3</span>

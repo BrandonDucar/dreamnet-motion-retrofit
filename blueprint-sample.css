@@ -1,3 +1,6 @@
+:root { --storyboard-art: url("./assets/coastal-observatory-v2.webp"); }
+@media (max-width: 560px) { :root { --storyboard-art: url("./assets/coastal-observatory-v2-768.webp"); } }
+
 :root {
   color-scheme: dark;
   --ground: #10191e;
@@ -59,7 +62,7 @@ figcaption { padding: 10px 0; font-size: .86rem; }
   min-width: 0;
 }
 .desktop-scene {
-  background: url("./assets/coastal-observatory-v2.webp") 60% 49% / cover;
+  background: var(--storyboard-art) 60% 49% / cover;
 }
 .mobile-scene {
   padding-top: 10px;
@@ -71,7 +74,7 @@ figcaption { padding: 10px 0; font-size: .86rem; }
   border: 2px solid #b6c1bd;
   border-bottom: 0;
   border-radius: 10px 10px 0 0;
-  background: url("./assets/coastal-observatory-v2.webp") 61% 45% / auto 100%;
+  background: var(--storyboard-art) 61% 45% / auto 100%;
 }
 .desktop-scene.sweep::before,
 .mobile-scene.sweep .phone::before {
