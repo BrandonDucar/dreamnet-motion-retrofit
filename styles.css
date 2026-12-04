@@ -10,5 +10,15 @@
 @media(max-width:360px){.controls{grid-template-columns:1fr}.layer{border-left:0;border-top:1px solid var(--line);min-height:64px}.control-head{min-height:70px}.layer small{font-size:9px}.layer strong{font-size:11px}.scene-meta{display:none}}
 @media(max-width:700px){.offer-details{margin-top:30px}.offer-price strong{font-size:43px}.offer-details .inquiry-link{width:100%;justify-content:space-between}.offer-jump{font-size:10px;margin-top:14px}}
 .offer-details .checkout-link{display:flex;width:fit-content;max-width:100%;padding:13px 17px;border:1px solid #e6b47c70;border-radius:4px;background:#e6b47c12;color:var(--accent);gap:20px}
+.inquiry .offer-email {
+  margin-top: 10px;
+  max-width: 48ch;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.offer-email strong {
+  color: var(--ink);
+  font-weight: 550;
+}
 @media(max-width:700px){.offer-details .checkout-link{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.layer input:after{transition:none}}

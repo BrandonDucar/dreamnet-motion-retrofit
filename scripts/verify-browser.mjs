@@ -85,13 +85,25 @@ async function verify(browser, label, options) {
   assert.deepEqual(await inspect(page), still);
   assert.equal(await page.getByRole('button', { name: 'Pause motion' }).isDisabled(), true);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth === window.innerWidth), true);
-  const inquiry = page.getByRole('link', { name: 'Email about a retrofit' });
+  const inquiry = page.getByRole('link', { name: '1. Confirm fit & timing by email', exact: true });
   assert.equal(await inquiry.isVisible(), true);
   const draft = new URL(await inquiry.getAttribute('href'));
   assert.equal(draft.protocol, 'mailto:');
   assert.equal(draft.pathname, 'brandonducar1234@gmail.com');
-  assert.equal(draft.searchParams.get('subject'), 'Motion Retrofit inquiry');
-  assert.match(draft.searchParams.get('body'), /^Public page URL: *\r\nWhat visitors should understand or do: *$/);
+  assert.equal(draft.searchParams.get('subject'), 'Motion Blueprint — fit and availability');
+  assert.deepEqual(draft.searchParams.get('body').split('\r\n').map(line => line.trimEnd()), [
+    'Public page URL:',
+    'What visitors should understand or do:',
+    'I own this page or may authorize work on it:',
+    'Preferred timing:',
+    'Billing state and country:'
+  ]);
+  const fallback = page.locator('.offer-email');
+  assert.equal(await fallback.isVisible(), true);
+  assert.equal(await fallback.locator('strong').textContent(), draft.pathname);
+  const checkout = page.getByRole('link', { name: '2. Already confirmed? Pay $350', exact: true });
+  assert.equal(await checkout.getAttribute('href'), 'https://buy.stripe.com/6oUfZh66R3BE2TS7SHbQY03');
+  assert.match(await page.locator('#checkout-note').textContent(), /Florida-based buyers after scope, billing location and delivery date are agreed by email/);
   assert.equal(await page.locator('form').count(), 0);
   assert.deepEqual(errors, []);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
