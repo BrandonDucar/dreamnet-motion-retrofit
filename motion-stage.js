@@ -12,6 +12,7 @@ export function motionAllowed({ requested, reducedMotion, visible, activeLayers,
  */
 export function createMotionStage(canvas, {
   width, height, drawBase, layers,
+  maxFrameRate,
   motionPreference = matchMedia('(prefers-reduced-motion: reduce)')
 }) {
   const context = canvas.getContext('2d', { alpha: false });
@@ -22,6 +23,9 @@ export function createMotionStage(canvas, {
   let reducedMotion = motionPreference.matches;
   let frame = 0;
   let previous = null;
+  const frameInterval = Number.isFinite(maxFrameRate) && maxFrameRate > 0
+    ? 1000 / maxFrameRate : 0;
+  let nextPaint = null;
   let elapsed = 0;
   let pixelWidth = 0;
   let pixelHeight = 0;
@@ -53,9 +57,16 @@ export function createMotionStage(canvas, {
   function tick(now) {
     frame = 0;
     if (!canPlay()) return;
-    if (previous !== null) elapsed += Math.min(now - previous, 64) / 1000;
-    previous = now;
-    paint();
+    if (previous === null) {
+      previous = now;
+      nextPaint = now + frameInterval;
+    } else if (now + 0.5 >= nextPaint) {
+      elapsed += Math.min(now - previous, 64) / 1000;
+      previous = now;
+      nextPaint = now - nextPaint >= frameInterval
+        ? now + frameInterval : nextPaint + frameInterval;
+      paint();
+    }
     frame = requestAnimationFrame(tick);
   }
 
@@ -63,6 +74,7 @@ export function createMotionStage(canvas, {
     if (frame) cancelAnimationFrame(frame);
     frame = 0;
     previous = null;
+    nextPaint = null;
     paint();
     if (canPlay()) frame = requestAnimationFrame(tick);
   }

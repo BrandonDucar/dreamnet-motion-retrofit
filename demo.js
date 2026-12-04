@@ -26,7 +26,7 @@ try {
 }
 const stage = createMotionStage(scene, {
   width: 960, height: 540, drawBase: artwork.drawBase,
-  layers: artwork.sceneLayers, motionPreference: preference
+  layers: artwork.sceneLayers, maxFrameRate: 30, motionPreference: preference
 });
 scene.dataset.ready = 'true';
 let playing = true;
