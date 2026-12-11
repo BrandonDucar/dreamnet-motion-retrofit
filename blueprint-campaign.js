@@ -18,6 +18,13 @@ if (hasExactly('utm_source', 'facebook') &&
 }
 
 if (hasExactly('ref', campaign)) {
+  const checkout = document.querySelector('[data-blueprint-checkout]');
+  if (checkout) {
+    const destination = new URL(checkout.href);
+    destination.searchParams.set('client_reference_id', campaign);
+    checkout.href = destination.href;
+  }
+
   for (const link of document.querySelectorAll('[data-blueprint-inquiry]')) {
     const draft = new URL(link.href);
     draft.searchParams.set('body', draft.searchParams.get('body') + sourceLine);
