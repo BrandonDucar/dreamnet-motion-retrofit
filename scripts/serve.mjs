@@ -7,6 +7,7 @@ const assets = {
   'index.html': 'text/html; charset=utf-8',
   'styles.css': 'text/css; charset=utf-8',
   'blueprint-sample.html': 'text/html; charset=utf-8',
+  'blueprint-campaign.js': 'text/javascript; charset=utf-8',
   'blueprint-sample.css': 'text/css; charset=utf-8',
   'mark.svg': 'image/svg+xml',
   'demo.js': 'text/javascript; charset=utf-8',
