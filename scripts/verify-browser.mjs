@@ -101,6 +101,15 @@ async function verify(browser, label, options) {
   const fallback = page.locator('.offer-email');
   assert.equal(await fallback.isVisible(), true);
   assert.equal(await fallback.locator('strong').textContent(), draft.pathname);
+  const gmailLink = page.getByRole('link', { name: 'Open draft in Gmail', exact: true });
+  assert.equal(await gmailLink.isVisible(), true);
+  const gmail = new URL(await gmailLink.getAttribute('href'));
+  assert.equal(gmail.origin + gmail.pathname, 'https://mail.google.com/mail/');
+  assert.equal(gmail.searchParams.get('view'), 'cm');
+  assert.equal(gmail.searchParams.get('fs'), '1');
+  assert.equal(gmail.searchParams.get('to'), draft.pathname);
+  assert.equal(gmail.searchParams.get('su'), draft.searchParams.get('subject'));
+  assert.equal(gmail.searchParams.get('body'), draft.searchParams.get('body'));
   const checkout = page.getByRole('link', { name: '2. Already confirmed? Pay $350', exact: true });
   assert.equal(await checkout.getAttribute('href'), 'https://buy.stripe.com/6oUfZh66R3BE2TS7SHbQY03');
   assert.match(await page.locator('#checkout-note').textContent(), /Florida-based buyers after scope, billing location and delivery date are agreed by email/);
